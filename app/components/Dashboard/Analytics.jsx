@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabaseClient';
 import { motion } from 'framer-motion';
 import { Calendar } from '@/components/ui/calendar';
 import { Download, Calendar as CalendarIcon, DollarSign, Users, Clock, TrendingUp } from 'lucide-react';
@@ -91,7 +90,7 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
     // Title
     doc.setFontSize(24);
     doc.setTextColor(255, 255, 255);
-    doc.text(`${restaurant?.name || 'Luxury Establishment'} Analytics Report`, 105, 25, null, null, 'center');
+    doc.text(`${restaurant?.name || 'Luxusbetrieb'} Analysebericht`, 105, 25, null, null, 'center');
     
     // Date
     doc.setFontSize(12);
@@ -103,14 +102,14 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
     doc.setFillColor(255, 255, 255);
     doc.setTextColor(0, 0, 0);
     doc.setFontSize(16);
-    doc.text('Performance Summary', 20, 50);
+    doc.text('Leistungsübersicht', 20, 50);
     
     // Summary metrics
     doc.setFontSize(12);
-    doc.text(`Total Reservations: ${totalReservations}`, 20, 60);
-    doc.text(`Total Revenue: € ${totalRevenue.toLocaleString()}`, 20, 70);
-    doc.text(`Repeat Customers: ${repeatCustomers}`, 20, 80);
-    doc.text(`Peak Hour: ${peakHour}`, 20, 90);
+    doc.text(`Gesamtreservierungen: ${totalReservations}`, 20, 60);
+    doc.text(`Gesamtumsatz: € ${totalRevenue.toLocaleString()}`, 20, 70);
+    doc.text(`Wiederkehrende Kunden: ${repeatCustomers}`, 20, 80);
+    doc.text(`Hauptzeit: ${peakHour}`, 20, 90);
         
     doc.save(`${restaurant?.name || 'luxury'}_analytics_${new Date().toISOString().split('T')[0]}.pdf`);
   };
@@ -243,7 +242,7 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
             <CardHeader>
               <div className="flex justify-between items-center">
                 <CardTitle className="text-gray-200">
-                  {timeRange === 'month' ? 'Monthly' : timeRange === 'day' ? 'Daily' : 'Hourly'} Performance
+                  {timeRange === 'month' ? 'Monthly' : timeRange === 'day' ? 'Daily' : 'Hourly'} Leistung
                 </CardTitle>
                 <div className="flex gap-2">
                   <Button
@@ -252,7 +251,7 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
                     className="text-xs"
                     onClick={() => setActiveMetric('reservations')}
                   >
-                    Reservations
+                    Reservierungen
                   </Button>
                   <Button
                     variant={activeMetric === 'revenue' ? 'default' : 'outline'}
@@ -260,7 +259,7 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
                     className="text-xs"
                     onClick={() => setActiveMetric('revenue')}
                   >
-                    Revenue
+                    Umsatz
                   </Button>
                 </div>
               </div>
@@ -271,7 +270,7 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
                   className="text-xs"
                   onClick={() => setTimeRange('month')}
                 >
-                  Monthly
+                  Monatlich
                 </Button>
                 <Button
                   variant={timeRange === 'day' ? 'default' : 'outline'}
@@ -279,7 +278,7 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
                   className="text-xs"
                   onClick={() => setTimeRange('day')}
                 >
-                  Daily
+                  Täglich
                 </Button>
                 <Button
                   variant={timeRange === 'hour' ? 'default' : 'outline'}
@@ -287,7 +286,7 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
                   className="text-xs"
                   onClick={() => setTimeRange('hour')}
                 >
-                  Hourly
+                  Stündlich
                 </Button>
               </div>
             </CardHeader>
@@ -367,8 +366,8 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
                   <PieChart>
                     <Pie
                       data={[
-                        { name: 'New Customers', value: 60, fill: '#60A5FA' },
-                        { name: 'Returning Customers', value: 40, fill: '#A78BFA' },
+                        { name: 'Neue Kunden', value: 60, fill: '#60A5FA' },
+                        { name: 'Wiederkehrende Kunden', value: 40, fill: '#A78BFA' },
                       ]}
                       dataKey="value"
                       cx="50%"
