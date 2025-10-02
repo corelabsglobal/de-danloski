@@ -125,7 +125,7 @@ const SubscriptionManager = ({ restaurant }) => {
           <div className="bg-gray-800 p-6 rounded-lg shadow-lg max-w-sm w-full">
             <h2 className="text-xl font-semibold mb-4 text-indigo-100">Subscription Required</h2>
             <p className="text-white mb-6">
-              To access the system, you need to subscribe to our annual plan for 19,200 GHS.
+              To access the system, you need to subscribe to our annual plan for 19,200 €.
             </p>
             {PaystackButton && (
               <PaystackButton

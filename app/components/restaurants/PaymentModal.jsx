@@ -22,7 +22,7 @@ export default function PaymentModal({
       <div className="absolute inset-0 bg-black bg-opacity-50"></div>
       <div className="relative z-10 bg-gray-800 p-6 rounded-lg max-w-md w-full mx-4">
         <p className="mb-2">
-          A reservation cost of {bookingCost} GHS is required.
+          A reservation cost of {bookingCost} € is required.
         </p>
         <PaystackButton
           {...paystackConfig}
