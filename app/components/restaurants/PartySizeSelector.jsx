@@ -20,7 +20,7 @@ export default function PartySizeSelector({
       </select>
       {bookingCost > 0 && bookingCostTiers.length > 0 && (
         <p className="text-gray-400 text-sm mt-1">
-          Deposit: {bookingCost} GHS (for {partySize} {partySize === 1 ? 'person' : 'people'})
+          Deposit: {bookingCost} € (for {partySize} {partySize === 1 ? 'person' : 'people'})
         </p>
       )}
     </div>
