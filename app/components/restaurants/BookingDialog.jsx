@@ -118,7 +118,7 @@ export default function BookingDialog({
                       {bookingCost > 0 && !paymentSuccess && (
                         <div className="bg-gray-700/30 p-4 rounded-lg">
                           <p className="text-yellow-400 mb-2">
-                            Deposit: <span className="font-bold">{bookingCost} GHS</span> 
+                            Deposit: <span className="font-bold">{bookingCost} €</span> 
                             {bookingCostTiers.length > 0 && (
                               <span className="text-sm text-gray-300 ml-2">
                                 (for {partySize} {partySize === 1 ? 'person' : 'people'})

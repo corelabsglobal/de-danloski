@@ -149,8 +149,8 @@ const CustomerSpendAnalytics = ({ restaurant, reservations }) => {
     const top5Percentage = totalRevenue > 0 ? (top5CustomersRevenue / totalRevenue * 100).toFixed(1) : 0;
     
     doc.setFontSize(12);
-    doc.text(`Total Revenue: GHS ${totalRevenue.toFixed(2)}`, 15, 45);
-    doc.text(`Average per Customer: GHS ${avgRevenuePerCustomer.toFixed(2)}`, 15, 55);
+    doc.text(`Total Revenue: € ${totalRevenue.toFixed(2)}`, 15, 45);
+    doc.text(`Average per Customer: € ${avgRevenuePerCustomer.toFixed(2)}`, 15, 55);
     doc.text(`Top 5 Customers Contribution: ${top5Percentage}%`, 15, 65);
     
     // Top customers table
@@ -177,8 +177,8 @@ const CustomerSpendAnalytics = ({ restaurant, reservations }) => {
       doc.text(customer.name, 15, yPosition);
       doc.text(customer.email, 60, yPosition);
       doc.text(customer.visits.toString(), 110, yPosition);
-      doc.text(`GHS ${customer.totalSpend.toFixed(2)}`, 150, yPosition);
-      doc.text(`GHS ${(customer.totalSpend / customer.visits).toFixed(2)}`, 180, yPosition);
+      doc.text(`€ ${customer.totalSpend.toFixed(2)}`, 150, yPosition);
+      doc.text(`€ ${(customer.totalSpend / customer.visits).toFixed(2)}`, 180, yPosition);
       
       yPosition += 10;
     });
@@ -201,13 +201,13 @@ const CustomerSpendAnalytics = ({ restaurant, reservations }) => {
         <div className="bg-gray-700/50 p-4 rounded-lg">
           <div className="text-gray-400 text-sm">Total Revenue</div>
           <div className="text-2xl font-bold">
-            GHS {customerDetails ? customerDetails.reduce((sum, customer) => sum + (customer.totalSpend || 0), 0).toFixed(2) : '0.00'}
+            € {customerDetails ? customerDetails.reduce((sum, customer) => sum + (customer.totalSpend || 0), 0).toFixed(2) : '0.00'}
           </div>
         </div>
         <div className="bg-gray-700/50 p-4 rounded-lg">
           <div className="text-gray-400 text-sm">Avg. Customer Spend</div>
           <div className="text-2xl font-bold">
-            GHS {customerDetails.length > 0 
+            € {customerDetails.length > 0 
               ? (customerDetails.reduce((sum, customer) => sum + customer.totalSpend, 0) / customerDetails.length).toFixed(2)
               : '0.00'}
           </div>
@@ -264,7 +264,7 @@ const CustomerSpendAnalytics = ({ restaurant, reservations }) => {
             <YAxis stroke="#9ca3af" />
             <Tooltip 
               contentStyle={{ backgroundColor: '#1f2937', borderColor: '#4b5563' }}
-              formatter={(value) => [`GHS ${value}`, 'Revenue']}
+              formatter={(value) => [`€ ${value}`, 'Revenue']}
             />
             <Legend />
             <Bar dataKey="revenue" name="Revenue" fill="#eab308" />
@@ -305,7 +305,7 @@ const CustomerSpendAnalytics = ({ restaurant, reservations }) => {
               </Pie>
               <Tooltip 
                 contentStyle={{ backgroundColor: '#1f2937', borderColor: '#4b5563' }}
-                formatter={(value) => [`GHS ${value}`, 'Total Spend']}
+                formatter={(value) => [`€ ${value}`, 'Total Spend']}
               />
             </PieChart>
           </ResponsiveContainer>
@@ -332,8 +332,8 @@ const CustomerSpendAnalytics = ({ restaurant, reservations }) => {
                       <div className="text-xs text-gray-400">{customer.email}</div>
                     </td>
                     <td className="px-4 py-3">{customer.visits}</td>
-                    <td className="px-4 py-3 text-yellow-400">GHS {customer.totalSpend.toFixed(2)}</td>
-                    <td className="px-4 py-3">GHS {(customer.totalSpend / customer.visits).toFixed(2)}</td>
+                    <td className="px-4 py-3 text-yellow-400">€ {customer.totalSpend.toFixed(2)}</td>
+                    <td className="px-4 py-3">€ {(customer.totalSpend / customer.visits).toFixed(2)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -403,8 +403,8 @@ const CustomerSpendAnalytics = ({ restaurant, reservations }) => {
                       <div>{customer.phone}</div>
                     </td>
                     <td className="px-4 py-3">{customer.visits}</td>
-                    <td className="px-4 py-3 text-yellow-400">GHS {customer.totalSpend.toFixed(2)}</td>
-                    <td className="px-4 py-3">GHS {(customer.totalSpend / customer.visits).toFixed(2)}</td>
+                    <td className="px-4 py-3 text-yellow-400">€ {customer.totalSpend.toFixed(2)}</td>
+                    <td className="px-4 py-3">€ {(customer.totalSpend / customer.visits).toFixed(2)}</td>
                     <td className="px-4 py-3">
                       {customer.lastVisit && new Date(customer.lastVisit).toLocaleDateString()}
                     </td>
