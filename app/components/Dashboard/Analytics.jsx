@@ -108,7 +108,7 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
     // Summary metrics
     doc.setFontSize(12);
     doc.text(`Total Reservations: ${totalReservations}`, 20, 60);
-    doc.text(`Total Revenue: GHS ${totalRevenue.toLocaleString()}`, 20, 70);
+    doc.text(`Total Revenue: € ${totalRevenue.toLocaleString()}`, 20, 70);
     doc.text(`Repeat Customers: ${repeatCustomers}`, 20, 80);
     doc.text(`Peak Hour: ${peakHour}`, 20, 90);
         
@@ -126,12 +126,12 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
         >
           <Card className="bg-opacity-90 backdrop-blur-sm border-gray-700 bg-gradient-to-br from-gray-800 to-gray-900 hover:shadow-lg transition-all">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-gray-300">Total Reservations</CardTitle>
+              <CardTitle className="text-sm font-medium text-gray-300">Gesamtreservierungen</CardTitle>
               <Users className="h-4 w-4 text-gray-400" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-white">{totalReservations}</div>
-              <p className="text-xs text-gray-400 mt-1">All time</p>
+              <p className="text-xs text-gray-400 mt-1">Gesamtzeitraum</p>
             </CardContent>
           </Card>
         </motion.div>
@@ -143,12 +143,12 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
         >
           <Card className="bg-opacity-90 backdrop-blur-sm border-gray-700 bg-gradient-to-br from-gray-800 to-gray-900 hover:shadow-lg transition-all">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-gray-300">Total Revenue</CardTitle>
+              <CardTitle className="text-sm font-medium text-gray-300">Gesamtumsatz</CardTitle>
               <DollarSign className="h-4 w-4 text-gray-400" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-white">GHS {totalRevenue.toLocaleString()}</div>
-              <p className="text-xs text-gray-400 mt-1">Potential earnings</p>
+              <div className="text-2xl font-bold text-white">€ {totalRevenue.toLocaleString()}</div>
+              <p className="text-xs text-gray-400 mt-1">Potenzielle Einnahmen</p>
             </CardContent>
           </Card>
         </motion.div>
@@ -160,12 +160,12 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
         >
           <Card className="bg-opacity-90 backdrop-blur-sm border-gray-700 bg-gradient-to-br from-gray-800 to-gray-900 hover:shadow-lg transition-all">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-gray-300">Repeat Clients</CardTitle>
+              <CardTitle className="text-sm font-medium text-gray-300">Wiederkehrende Kunden</CardTitle>
               <Users className="h-4 w-4 text-gray-400" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-white">{repeatCustomers}</div>
-              <p className="text-xs text-gray-400 mt-1">Loyal customers</p>
+              <p className="text-xs text-gray-400 mt-1">Treue Kunden</p>
             </CardContent>
           </Card>
         </motion.div>
@@ -177,12 +177,12 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
         >
           <Card className="bg-opacity-90 backdrop-blur-sm border-gray-700 bg-gradient-to-br from-gray-800 to-gray-900 hover:shadow-lg transition-all">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-gray-300">Peak Hour</CardTitle>
+              <CardTitle className="text-sm font-medium text-gray-300">Stoßzeit</CardTitle>
               <Clock className="h-4 w-4 text-gray-400" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-white">{peakHour}</div>
-              <p className="text-xs text-gray-400 mt-1">Most popular time</p>
+              <p className="text-xs text-gray-400 mt-1">Beliebteste Zeit</p>
             </CardContent>
           </Card>
         </motion.div>
@@ -201,7 +201,7 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-gray-200">
                 <CalendarIcon className="h-5 w-5" />
-                <span>Revenue Calendar</span>
+                <span>Umsatzkalender</span>
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -222,9 +222,9 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
               />
               {revenueDays[date.toISOString().split('T')[0]] && (
                 <div className="mt-4 p-3 bg-gray-700/50 rounded-lg">
-                  <p className="text-sm text-gray-300">Revenue on {date.toLocaleDateString()}:</p>
+                  <p className="text-sm text-gray-300">Umsatz am {date.toLocaleDateString()}:</p>
                   <p className="text-xl font-semibold text-amber-400">
-                    GHS {revenueDays[date.toISOString().split('T')[0]].toLocaleString()}
+                    € {revenueDays[date.toISOString().split('T')[0]].toLocaleString()}
                   </p>
                 </div>
               )}
@@ -312,8 +312,8 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
                       color: '#F3F4F6'
                     }}
                     formatter={(value) => [
-                      activeMetric === 'revenue' ? `GHS ${value.toLocaleString()}` : value,
-                      activeMetric === 'revenue' ? 'Revenue' : 'Reservations'
+                      activeMetric === 'revenue' ? `€ ${value.toLocaleString()}` : value,
+                      activeMetric === 'revenue' ? 'Umsatz' : 'Reservierungen'
                     ]}
                   />
                   <Legend 
@@ -324,8 +324,8 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
                     }}
                   />
                   <Bar
-                    dataKey={activeMetric === 'revenue' ? 'revenue' : 'reservations'}
-                    name={activeMetric === 'revenue' ? 'Revenue' : 'Reservations'}
+                    dataKey={activeMetric === 'revenue' ? 'umsatz' : 'reservierungen'}
+                    name={activeMetric === 'revenue' ? 'umsatz' : 'reservierungen'}
                     fill={activeMetric === 'revenue' ? '#F59E0B' : '#8B5CF6'}
                     radius={[4, 4, 0, 0]}
                     animationDuration={1500}
@@ -346,7 +346,7 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
         <Card className="bg-opacity-90 backdrop-blur-sm border-gray-700 bg-gradient-to-br from-gray-800 to-gray-900">
           <CardHeader>
             <div className="flex justify-between items-center">
-              <CardTitle className="text-gray-200">Customer Segmentation</CardTitle>
+              <CardTitle className="text-gray-200">Kundensegmentierung</CardTitle>
               <Button 
                 variant="outline" 
                 size="sm" 
@@ -354,7 +354,7 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
                 onClick={generateLuxuryReport}
               >
                 <Download className="h-3 w-3" />
-                Export Report
+                Bericht exportieren
               </Button>
             </div>
           </CardHeader>
@@ -362,7 +362,7 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Customer Type */}
               <div className="h-64">
-                <h3 className="text-sm font-medium text-gray-300 mb-4">Customer Type Distribution</h3>
+                <h3 className="text-sm font-medium text-gray-300 mb-4">Verteilung nach Kundentyp</h3>
                 <ResponsiveContainer width="100%" height="90%">
                   <PieChart>
                     <Pie
@@ -397,14 +397,14 @@ const LuxuryAnalyticsDashboard = ({ restaurant, reservations }) => {
 
               {/* Peak Times */}
               <div className="h-64">
-                <h3 className="text-sm font-medium text-gray-300 mb-4">Peak Reservation Times</h3>
+                <h3 className="text-sm font-medium text-gray-300 mb-4">Stoßzeiten der Reservierungen</h3>
                 <ResponsiveContainer width="100%" height="90%">
                   <PieChart>
                     <Pie
                       data={[
-                        { name: 'Morning (8AM-12PM)', value: 30, fill: '#F472B6' },
-                        { name: 'Afternoon (12PM-5PM)', value: 50, fill: '#FB923C' },
-                        { name: 'Evening (5PM-10PM)', value: 20, fill: '#818CF8' },
+                        { name: 'Vormittag (8–12 Uhr)', value: 30, fill: '#F472B6' },
+                        { name: 'Nachmittag (12–17 Uhr)', value: 50, fill: '#FB923C' },
+                        { name: 'Abend (17–22 Uhr)', value: 20, fill: '#818CF8' },
                       ]}
                       dataKey="value"
                       cx="50%"
